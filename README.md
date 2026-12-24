@@ -13,6 +13,25 @@ BANFi 廠商用工具的 Mac 版，從 iOS BANFi ONE 獨立出來的四個功能
 
 Mesh Debugger 走 central 連線，不需要 DK。
 
+## DK 韌體燒錄
+
+`banfi-beacon-dk/` 已附預編譯 hex，不用裝 NCS 就能燒：
+
+- `banfi-beacon-dk-app.hex`：application core
+- `banfi-beacon-dk-net.hex`：network core
+
+先裝 nrfutil（https://www.nordicsemi.com/Products/Development-tools/nRF-util），DK 用 USB 接上電腦後：
+
+```
+nrfutil install device
+cd banfi-beacon-dk
+nrfutil device program --firmware banfi-beacon-dk-net.hex --core Network --options chip_erase_mode=ERASE_ALL
+nrfutil device program --firmware banfi-beacon-dk-app.hex --core Application --options chip_erase_mode=ERASE_ALL
+nrfutil device reset
+```
+
+兩個 core 都要燒，順序 net 先、app 後。之後只改 app 韌體時，net core 不用重燒。
+
 ## 使用方式
 
 1. DK 燒好 `banfi-beacon-dk` 韌體（app core + network core），USB 接上 Mac。
